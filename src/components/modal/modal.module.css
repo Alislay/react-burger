@@ -1,0 +1,26 @@
+.modal_container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 1001;
+  width: 40vw;
+  max-width: 530px;
+  height: 50vh;
+  max-height: 470px;
+  background-color: var(--background-element);
+  border-radius: 15px;
+  transform: translate(-50%, -50%);
+}
+
+.modal_header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  font-size: large;
+}
+
+.modal_content {
+  display: flex;
+  flex-direction: column;
+}

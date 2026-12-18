@@ -15,3 +15,7 @@ body {
     scrollbar-width: thin;
   }
 }
+
+.scrollable {
+  overflow-y: auto;
+}

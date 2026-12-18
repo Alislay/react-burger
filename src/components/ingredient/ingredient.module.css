@@ -1,0 +1,12 @@
+.ingredient {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 290px;
+}
+
+.item_name {
+  text-align: center;
+}
