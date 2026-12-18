@@ -31,6 +31,8 @@ export const App = () => {
     return { ...ingredient, fillingId: crypto.randomUUID() };
   }
 
+  // Заготовка - функция для добавления ингредиента в конструктор
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars, unused-imports/no-unused-vars
   function onIngredientSelected(ingredient) {
     if (ingredient.type === 'bun') {
       const currentSelectedBun = selectedIngredients.find((i) => i.type === 'bun');
@@ -84,8 +86,7 @@ export const App = () => {
         <BurgerIngredients
           ingredients={data}
           selectedIngredients={selectedIngredients}
-          onIngredientSelected={onIngredientSelected}
-          onTextClick={handleOpenIngredientDetails}
+          onIngredientSelected={handleOpenIngredientDetails}
           isLoading={isLoading}
           error={error}
         />
@@ -95,16 +96,16 @@ export const App = () => {
           onPlaceOrderClicked={onPlaceOrderClicked}
         />
       </main>
-      <Modal
-        isOpen={activeModal === 'ingredient-details'}
-        onClose={handleCloseModal}
-        header={'Детали ингредиента'}
-      >
-        <IngredientDetails ingredient={displayedIngredient} />
-      </Modal>
-      <Modal isOpen={activeModal === 'order-details'} onClose={handleCloseModal}>
-        <OrderDetails order={orderInfo} />
-      </Modal>
+      {activeModal === 'ingredient-details' && (
+        <Modal onClose={handleCloseModal} header={'Детали ингредиента'}>
+          <IngredientDetails ingredient={displayedIngredient} />
+        </Modal>
+      )}
+      {activeModal === 'order-details' && (
+        <Modal onClose={handleCloseModal}>
+          <OrderDetails order={orderInfo} />
+        </Modal>
+      )}
     </div>
   );
 };

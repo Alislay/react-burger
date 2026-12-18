@@ -9,10 +9,8 @@ import styles from './modal.module.css';
 
 const modalRoot = document.getElementById('modalRoot');
 
-export function Modal({ children, header, isOpen, onClose }) {
+export function Modal({ children, header, onClose }) {
   useEffect(() => {
-    if (!isOpen) return;
-
     const onKeyPressed = (ev) => {
       if (ev.code === 'Escape') {
         onClose();
@@ -20,9 +18,7 @@ export function Modal({ children, header, isOpen, onClose }) {
     };
     window.addEventListener('keydown', onKeyPressed);
     return () => window.removeEventListener('keydown', onKeyPressed);
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
+  }, [onClose]);
 
   return createPortal(
     <>

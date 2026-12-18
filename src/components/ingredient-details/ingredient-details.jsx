@@ -5,7 +5,7 @@ import styles from './ingredient-details.module.css';
 export default function IngredientDetails({ ingredient }) {
   return (
     <>
-      <img src={ingredient.image} />
+      <img src={ingredient.image} alt={ingredient.name} />
       <h3 className="text text_type_main-default pb-3">{ingredient.name}</h3>
       <div className="nutrition_block m-4">
         <ul className={clsx(styles.ingredient_list_container)}>

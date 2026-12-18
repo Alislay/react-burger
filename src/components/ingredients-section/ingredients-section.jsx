@@ -8,7 +8,6 @@ export default function IngredientsSection({
   ingredients,
   selectedIngredients,
   onIngredientClick,
-  onTextClick,
 }) {
   return (
     <>
@@ -26,7 +25,6 @@ export default function IngredientsSection({
               image={elem.image}
               count={selectedCount}
               onClick={() => onIngredientClick(elem)}
-              onTextClick={() => onTextClick(elem)}
             />
           );
         })}

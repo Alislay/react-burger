@@ -9,7 +9,6 @@ export const BurgerIngredients = ({
   ingredients,
   selectedIngredients,
   onIngredientSelected,
-  onTextClick,
   isLoading,
 }) => {
   const [activeTabIndex, setActiveTabIndex] = useState(0);
@@ -17,10 +16,6 @@ export const BurgerIngredients = ({
   const bunTabRef = useRef(undefined);
   const mainTabRef = useRef(undefined);
   const sauceTabRef = useRef(undefined);
-
-  function handleIngredientClick(ingredient) {
-    onIngredientSelected(ingredient);
-  }
 
   function handleTabChange(element, activeTabIndex) {
     element.scrollIntoView({ behavior: 'smooth' });
@@ -63,24 +58,21 @@ export const BurgerIngredients = ({
               sectionName={'Булки'}
               ingredients={ingredients.filter((item) => item.type === 'bun')}
               selectedIngredients={selectedIngredients}
-              onIngredientClick={handleIngredientClick}
-              onTextClick={onTextClick}
+              onIngredientClick={onIngredientSelected}
             />
             <IngredientsSection
               ref={mainTabRef}
               sectionName={'Начинки'}
               ingredients={ingredients.filter((item) => item.type === 'main')}
               selectedIngredients={selectedIngredients}
-              onIngredientClick={handleIngredientClick}
-              onTextClick={onTextClick}
+              onIngredientClick={onIngredientSelected}
             />
             <IngredientsSection
               ref={sauceTabRef}
               sectionName={'Соусы'}
               ingredients={ingredients.filter((item) => item.type === 'sauce')}
               selectedIngredients={selectedIngredients}
-              onIngredientClick={handleIngredientClick}
-              onTextClick={onTextClick}
+              onIngredientClick={onIngredientSelected}
             />
           </>
         )}
