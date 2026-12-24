@@ -33,9 +33,9 @@ export const BurgerIngredients = ({
   }
 
   const handleScroll = (event) => {
-    if (isAutoScrolling) return;
-
-    console.log(event);
+    if (isAutoScrolling) {
+      return;
+    }
     const containerRect = event.target.getBoundingClientRect();
     let activeTabRefIndex = -1;
     let currentMinDistance = Number.MAX_VALUE;
