@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { IngredientTabsProvider } from '@/contexts/ingredient-tabs/provider';
 import { useFetchIngredientList } from '@/hooks/useFetchIngredientList';
 import { orderInfo } from '@/utils/order-details-mock';
 import { AppHeader } from '@components/app-header/app-header';
@@ -83,13 +84,15 @@ export const App = () => {
         Соберите бургер
       </h1>
       <main className={`${styles.main} pl-5 pr-5`}>
-        <BurgerIngredients
-          ingredients={data}
-          selectedIngredients={selectedIngredients}
-          onIngredientSelected={handleOpenIngredientDetails}
-          isLoading={isLoading}
-          error={error}
-        />
+        <IngredientTabsProvider>
+          <BurgerIngredients
+            ingredients={data}
+            selectedIngredients={selectedIngredients}
+            onIngredientSelected={handleOpenIngredientDetails}
+            isLoading={isLoading}
+            error={error}
+          />
+        </IngredientTabsProvider>
         <BurgerConstructor
           ingredients={selectedIngredients}
           onIngredientDeleted={onIngredientDeleted}

@@ -10,8 +10,8 @@ export default function IngredientsSection({
   onIngredientClick,
 }) {
   return (
-    <>
-      <h2 ref={ref}>{sectionName}</h2>
+    <section ref={ref}>
+      <h2>{sectionName}</h2>
       <div className={style.ingredient_box}>
         {ingredients.map((elem) => {
           const selectedCount = selectedIngredients.filter(
@@ -29,6 +29,6 @@ export default function IngredientsSection({
           );
         })}
       </div>
-    </>
+    </section>
   );
 }
