@@ -7,7 +7,6 @@ export default function IngredientsSection({
   sectionName,
   ingredients,
   selectedIngredients,
-  onIngredientClick,
 }) {
   return (
     <section ref={ref}>
@@ -17,16 +16,7 @@ export default function IngredientsSection({
           const selectedCount = selectedIngredients.filter(
             (x) => x._id === elem._id
           ).length;
-          return (
-            <Ingredient
-              key={elem._id}
-              name={elem.name}
-              price={elem.price}
-              image={elem.image}
-              count={selectedCount}
-              onClick={() => onIngredientClick(elem)}
-            />
-          );
+          return <Ingredient key={elem._id} ingredient={elem} count={selectedCount} />;
         })}
       </div>
     </section>

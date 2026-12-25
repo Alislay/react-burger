@@ -12,12 +12,7 @@ import IngredientsSection from '../ingredients-section/ingredients-section';
 
 import styles from './burger-ingredients.module.css';
 
-export const BurgerIngredients = ({
-  ingredients,
-  selectedIngredients,
-  onIngredientSelected,
-  isLoading,
-}) => {
+export const BurgerIngredients = ({ ingredients, selectedIngredients, isLoading }) => {
   const [isAutoScrolling, setIsAutoScrolling] = useState(false);
   const activeTab = useIngredientTabs();
   const setActiveTab = useSetIngredientTabs();
@@ -96,21 +91,18 @@ export const BurgerIngredients = ({
               sectionName={'Булки'}
               ingredients={ingredients.filter((item) => item.type === 'bun')}
               selectedIngredients={selectedIngredients}
-              onIngredientClick={onIngredientSelected}
             />
             <IngredientsSection
               ref={mainTabRef}
               sectionName={'Начинки'}
               ingredients={ingredients.filter((item) => item.type === 'main')}
               selectedIngredients={selectedIngredients}
-              onIngredientClick={onIngredientSelected}
             />
             <IngredientsSection
               ref={sauceTabRef}
               sectionName={'Соусы'}
               ingredients={ingredients.filter((item) => item.type === 'sauce')}
               selectedIngredients={selectedIngredients}
-              onIngredientClick={onIngredientSelected}
             />
           </>
         )}

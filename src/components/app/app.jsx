@@ -1,6 +1,11 @@
 import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { IngredientTabsProvider } from '@/contexts/ingredient-tabs/provider';
+import {
+  getSelectedIngredientDetails,
+  hideIngredientDetails,
+} from '@/services/ingredient-details/slice';
 import { useGetIngredientsQuery } from '@/services/ingredient-list/api';
 import { orderInfo } from '@/utils/order-details-mock';
 import { AppHeader } from '@components/app-header/app-header';
@@ -14,16 +19,14 @@ import OrderDetails from '../order-details/order-details';
 import styles from './app.module.css';
 
 export const App = () => {
+  const dispatch = useDispatch();
   const { isLoading, error, data } = useGetIngredientsQuery();
+
+  const selectedIngredient = useSelector(getSelectedIngredientDetails);
 
   const [selectedIngredients, setSelectedIngredients] = useState([]);
   const [activeModal, setActiveModal] = useState(null);
-  const [displayedIngredient, setDisplayedIngredient] = useState(null);
 
-  function handleOpenIngredientDetails(ingredient) {
-    setDisplayedIngredient(ingredient);
-    setActiveModal('ingredient-details');
-  }
   function handleCloseModal() {
     setActiveModal(null);
   }
@@ -88,7 +91,6 @@ export const App = () => {
           <BurgerIngredients
             ingredients={data}
             selectedIngredients={selectedIngredients}
-            onIngredientSelected={handleOpenIngredientDetails}
             isLoading={isLoading}
             error={error}
           />
@@ -99,9 +101,12 @@ export const App = () => {
           onPlaceOrderClicked={onPlaceOrderClicked}
         />
       </main>
-      {activeModal === 'ingredient-details' && (
-        <Modal onClose={handleCloseModal} header={'Детали ингредиента'}>
-          <IngredientDetails ingredient={displayedIngredient} />
+      {selectedIngredient && (
+        <Modal
+          onClose={() => dispatch(hideIngredientDetails())}
+          header={'Детали ингредиента'}
+        >
+          <IngredientDetails ingredient={selectedIngredient} />
         </Modal>
       )}
       {activeModal === 'order-details' && (
