@@ -1,0 +1,12 @@
+import { combineSlices, configureStore } from '@reduxjs/toolkit';
+
+import { ingredientsApi } from '../ingredient-list/api';
+
+const rootReducer = combineSlices(ingredientsApi);
+
+export const store = configureStore({
+  reducer: rootReducer,
+  middleware: (getDefaultMiddleware) => {
+    return getDefaultMiddleware().concat(ingredientsApi.middleware);
+  },
+});

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { IngredientTabsProvider } from '@/contexts/ingredient-tabs/provider';
-import { useFetchIngredientList } from '@/hooks/useFetchIngredientList';
+import { useGetIngredientsQuery } from '@/services/ingredient-list/api';
 import { orderInfo } from '@/utils/order-details-mock';
 import { AppHeader } from '@components/app-header/app-header';
 import { BurgerConstructor } from '@components/burger-constructor/burger-constructor';
@@ -14,7 +14,7 @@ import OrderDetails from '../order-details/order-details';
 import styles from './app.module.css';
 
 export const App = () => {
-  const { data, isLoading, error } = useFetchIngredientList();
+  const { isLoading, error, data } = useGetIngredientsQuery();
 
   const [selectedIngredients, setSelectedIngredients] = useState([]);
   const [activeModal, setActiveModal] = useState(null);
