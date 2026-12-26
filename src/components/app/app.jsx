@@ -6,7 +6,6 @@ import {
   getSelectedIngredientDetails,
   hideIngredientDetails,
 } from '@/services/ingredient-details/slice';
-import { useGetIngredientsQuery } from '@/services/ingredient-list/api';
 import { orderInfo } from '@/utils/order-details-mock';
 import { AppHeader } from '@components/app-header/app-header';
 import { BurgerConstructor } from '@components/burger-constructor/burger-constructor';
@@ -20,7 +19,6 @@ import styles from './app.module.css';
 
 export const App = () => {
   const dispatch = useDispatch();
-  const { isLoading, error, data } = useGetIngredientsQuery();
 
   const selectedIngredient = useSelector(getSelectedIngredientDetails);
 
@@ -31,44 +29,44 @@ export const App = () => {
     setActiveModal(null);
   }
 
-  function copyIngredient(ingredient) {
-    return { ...ingredient, fillingId: crypto.randomUUID() };
-  }
+  // function copyIngredient(ingredient) {
+  //   return { ...ingredient, fillingId: crypto.randomUUID() };
+  // }
 
   // Заготовка - функция для добавления ингредиента в конструктор
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars, unused-imports/no-unused-vars
-  function onIngredientSelected(ingredient) {
-    if (ingredient.type === 'bun') {
-      const currentSelectedBun = selectedIngredients.find((i) => i.type === 'bun');
-      if (!currentSelectedBun) {
-        setSelectedIngredients([...selectedIngredients, copyIngredient(ingredient)]);
-        return;
-      }
 
-      if (currentSelectedBun._id === ingredient._id) return;
+  // function onIngredientSelected(ingredient) {
+  //   if (ingredient.type === 'bun') {
+  //     const currentSelectedBun = selectedIngredients.find((i) => i.type === 'bun');
+  //     if (!currentSelectedBun) {
+  //       setSelectedIngredients([...selectedIngredients, copyIngredient(ingredient)]);
+  //       return;
+  //     }
 
-      setSelectedIngredients([
-        ...selectedIngredients.filter((x) => x.type !== 'bun'),
-        copyIngredient(ingredient),
-      ]);
-      return;
-    }
+  //     if (currentSelectedBun._id === ingredient._id) return;
 
-    const selectedIngredient = data.find((x) => x._id === ingredient._id);
-    if (!selectedIngredient) return;
+  //     setSelectedIngredients([
+  //       ...selectedIngredients.filter((x) => x.type !== 'bun'),
+  //       copyIngredient(ingredient),
+  //     ]);
+  //     return;
+  //   }
 
-    const selectedBun = selectedIngredients.find((i) => i.type === 'bun');
+  //   const selectedIngredient = data.find((x) => x._id === ingredient._id);
+  //   if (!selectedIngredient) return;
 
-    if (!selectedBun) {
-      setSelectedIngredients([
-        ...selectedIngredients,
-        copyIngredient(ingredient),
-        copyIngredient(data.find((x) => x.type === 'bun')),
-      ]);
-      return;
-    }
-    setSelectedIngredients([...selectedIngredients, copyIngredient(ingredient)]);
-  }
+  //   const selectedBun = selectedIngredients.find((i) => i.type === 'bun');
+
+  //   if (!selectedBun) {
+  //     setSelectedIngredients([
+  //       ...selectedIngredients,
+  //       copyIngredient(ingredient),
+  //       copyIngredient(data.find((x) => x.type === 'bun')),
+  //     ]);
+  //     return;
+  //   }
+  //   setSelectedIngredients([...selectedIngredients, copyIngredient(ingredient)]);
+  // }
 
   function onIngredientDeleted(ingredient) {
     setSelectedIngredients([
@@ -88,12 +86,7 @@ export const App = () => {
       </h1>
       <main className={`${styles.main} pl-5 pr-5`}>
         <IngredientTabsProvider>
-          <BurgerIngredients
-            ingredients={data}
-            selectedIngredients={selectedIngredients}
-            isLoading={isLoading}
-            error={error}
-          />
+          <BurgerIngredients selectedIngredients={selectedIngredients} />
         </IngredientTabsProvider>
         <BurgerConstructor
           ingredients={selectedIngredients}

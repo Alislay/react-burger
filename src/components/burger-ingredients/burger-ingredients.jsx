@@ -5,6 +5,7 @@ import {
   useIngredientTabs,
   useSetIngredientTabs,
 } from '@/contexts/ingredient-tabs/ingredient-tabs';
+import { useGetIngredientsQuery } from '@/services/ingredient-list/api';
 
 import { BurgerIngredientTab } from '../burger-ingredient-tab/burger-ingredient-tab';
 import { BurgerIngredientTabs } from '../burger-ingredient-tabs/burger-ingredient-tabs';
@@ -12,7 +13,9 @@ import IngredientsSection from '../ingredients-section/ingredients-section';
 
 import styles from './burger-ingredients.module.css';
 
-export const BurgerIngredients = ({ ingredients, selectedIngredients, isLoading }) => {
+export const BurgerIngredients = ({ selectedIngredients }) => {
+  const { isLoading, error, data: ingredients } = useGetIngredientsQuery();
+
   const [isAutoScrolling, setIsAutoScrolling] = useState(false);
   const activeTab = useIngredientTabs();
   const setActiveTab = useSetIngredientTabs();
@@ -83,6 +86,7 @@ export const BurgerIngredients = ({ ingredients, selectedIngredients, isLoading 
         />
       </BurgerIngredientTabs>
       <section className="scrollable custom-scroll" onScroll={handleScroll}>
+        {error && <p>{error.error}</p>}
         {isLoading && <Preloader />}
         {ingredients && (
           <>

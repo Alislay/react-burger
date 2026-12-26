@@ -1,20 +1,23 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-const apiConfig = {
-  baseUrl: 'https://new-stellarburgers.education-services.ru',
-};
+import { API_CONFIG } from '@/utils/consts';
+import { errorWrappedBaseQuery } from '@/utils/redux-api-fetch-wrapper';
 
 export const ingredientsApi = createApi({
   reducerPath: 'ingredientsApi',
-  baseQuery: fetchBaseQuery({
-    baseUrl: apiConfig.baseUrl,
-  }),
+  baseQuery: errorWrappedBaseQuery(
+    fetchBaseQuery({
+      baseUrl: API_CONFIG.baseUrl,
+    })
+  ),
   endpoints: (builder) => ({
     getIngredients: builder.query({
       query: () => ({
         url: '/api/ingredients',
       }),
-      transformResponse: (response) => response.data,
+      transformResponse: (response) => {
+        return response.data;
+      },
     }),
   }),
 });
